@@ -478,3 +478,5 @@ Earlier milestones: [`ProjectPlan.md`](ProjectPlan.md), [`StatusReport.md`](Stat
 | All | Integration ([`integrate_county.py`](scripts/integrate/integrate_county.py)), post-integration assessment ([`assess_integrated.py`](scripts/quality/assess_integrated.py)), workflow ([`Snakefile`](Snakefile), [`run_all.sh`](run_all.sh)), review of all reports |
 
 Anishka Khurana: For the final release I reviewed the ACS income and population findings in the final report and checked the income results against the ACS reliability flags.
+
+Elizabeth Abraham: For the final release I reviewed the open street map cleaning and spatial join results in the final report and checked the county maps against the OSM restaurant counts.
