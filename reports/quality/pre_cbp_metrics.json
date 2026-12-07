@@ -1,0 +1,29 @@
+{
+  "rows": 34787,
+  "county_rows": 34523,
+  "statewide_999_rows": 264,
+  "counties": 102,
+  "counties_missing_722513_row": [
+    "003",
+    "047",
+    "059",
+    "069",
+    "151",
+    "153",
+    "155",
+    "175"
+  ],
+  "missing_rows_consistent_with_zero": 3,
+  "722513_rows_with_suppressed_size_classes": 94,
+  "hierarchy_7225_breaks": 52,
+  "max_hierarchy_gap": 4,
+  "duplicate_county_naics": 0,
+  "bad_fips": 0,
+  "non_numeric_est": 0,
+  "negative_est": 0,
+  "722513_employment_noise_flags": {
+    "G": 71,
+    "H": 20,
+    "J": 3
+  }
+}

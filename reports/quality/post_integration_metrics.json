@@ -11,7 +11,8 @@
       "pct_low_access_1_10": 0,
       "pct_pop_in_lila_tracts": 0,
       "pct_pop_urban_tracts": 0,
-      "land_area_sqmi": 0
+      "land_area_sqmi": 0,
+      "cbp_limited_service_est": 0
     },
     "restaurants_clean": 829,
     "restaurants_assigned": 652,
@@ -85,6 +86,13 @@
       "tagged_other_state_placed_in_IL": 0,
       "tagged_other_state_placed_outside": 139,
       "no_state_tag_placed_in_IL": 67
+    },
+    "osm_vs_cbp": {
+      "spearman_rho_mcd_vs_limited_service": 0.926,
+      "p_value": 3.8601267369988106e-44,
+      "statewide_mcd_share_of_limited_service_pct": 6.14,
+      "counties_mcd_exceeds_cbp_upper": [],
+      "possible_osm_undercount": []
     },
     "chicago_addresses_in_cook": "102 of 102 'Chicago' addresses fall in Cook County"
   }
