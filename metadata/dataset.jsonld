@@ -1,0 +1,80 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "https://schema.org/"
+  },
+  "@id": "https://github.com/akhur135/MAL",
+  "@type": "dcat:Dataset",
+  "dct:title": "McDonald's, Income, and Food Access Across Illinois Counties",
+  "dct:description": "County-level dataset for the 102 Illinois counties that integrates McDonald's restaurant locations from OpenStreetMap (ohsome snapshot 2026-07-27), population and median household income from the U.S. Census Bureau American Community Survey 2020-2024 5-year estimates, low supermarket access measures from the USDA ERS 2019 Large Retailer Access Map (Food Access Research Atlas), and limited-service restaurant establishment counts from the Census Bureau County Business Patterns 2023, linked through 5-digit county FIPS codes and TIGER/Line 2024 county boundaries. Includes raw data with SHA-256 checksums, cleaned single-source tables, the integrated county table, data quality reports, and a Snakemake workflow that reproduces all results. Produced as an IS 477 (Fall 2026) course project at the University of Illinois Urbana-Champaign.",
+  "dct:identifier": "https://github.com/akhur135/MAL/releases/tag/final-project",
+  "dcat:keyword": [
+    "McDonald's", "fast food", "restaurant density", "food access", "food deserts", "Illinois",
+    "counties", "OpenStreetMap", "American Community Survey", "County Business Patterns",
+    "USDA Food Access Research Atlas", "data integration", "data curation", "reproducibility"
+  ],
+  "dct:license": {"@id": "https://opendatacommons.org/licenses/odbl/1-0/"},
+  "dct:rights": "Integrated and restaurant-level tables contain data derived from OpenStreetMap and are released under the Open Database License (ODbL) 1.0; (c) OpenStreetMap contributors. Census (ACS, CBP, TIGER/Line) and USDA ERS inputs are U.S. federal public domain works. Source code is released under the MIT License (see LICENSE).",
+  "dcat:contactPoint": {
+    "@type": "vcard:Kind",
+    "vcard:fn": "MAL project team (Elizabeth Abraham, Anishka Khurana, Mahitha Pamulapati)",
+    "vcard:hasURL": {"@id": "https://github.com/akhur135/MAL/issues"}
+  },
+  "dct:creator": [
+    {"@type": "foaf:Person", "foaf:name": "Elizabeth Abraham"},
+    {"@type": "foaf:Person", "foaf:name": "Anishka Khurana"},
+    {"@type": "foaf:Person", "foaf:name": "Mahitha Pamulapati"}
+  ],
+  "dct:publisher": {"@type": "foaf:Organization", "foaf:name": "University of Illinois Urbana-Champaign, School of Information Sciences (IS 477, Fall 2026)"},
+  "dct:issued": {"@value": "2026-12-07", "@type": "xsd:date"},
+  "dct:language": "en",
+  "dct:spatial": "Illinois, United States (102 counties, state FIPS 17)",
+  "dct:temporal": {
+    "@type": "dct:PeriodOfTime",
+    "dcat:startDate": {"@value": "2010-04-01", "@type": "xsd:date"},
+    "dcat:endDate": {"@value": "2026-07-27", "@type": "xsd:date"}
+  },
+  "dcat:landingPage": {"@id": "https://github.com/akhur135/MAL"},
+  "dct:conformsTo": {"@id": "https://www.w3.org/TR/vocab-dcat-3/"},
+  "dct:source": [
+    {"@id": "https://www.openstreetmap.org", "dct:title": "OpenStreetMap via ohsome API (HeiGIT), snapshot 2026-07-27"},
+    {"@id": "https://api.census.gov/data/2024/acs/acs5", "dct:title": "ACS 2020-2024 5-year estimates, U.S. Census Bureau"},
+    {"@id": "https://www.ers.usda.gov/data-products/food-access-research-atlas/", "dct:title": "USDA ERS 2019 Large Retailer Access Map (Food Access Research Atlas)"},
+    {"@id": "https://www.census.gov/programs-surveys/cbp.html", "dct:title": "County Business Patterns 2023, U.S. Census Bureau"},
+    {"@id": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", "dct:title": "TIGER/Line Shapefiles 2024, U.S. Census Bureau"}
+  ],
+  "dcat:distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "dct:title": "Integrated county table",
+      "dct:description": "One row per Illinois county (102 rows, 40 columns); key county_fips. Columns documented in docs/data_dictionary.md.",
+      "dcat:downloadURL": {"@id": "https://github.com/akhur135/MAL/blob/final-project/data/integrated/il_county_integrated.csv"},
+      "dcat:mediaType": "text/csv",
+      "dct:license": {"@id": "https://opendatacommons.org/licenses/odbl/1-0/"}
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:title": "McDonald's restaurants with county (OSM-derived)",
+      "dct:description": "652 Illinois McDonald's restaurants after cleaning, with coordinates, address tags and assigned county.",
+      "dcat:downloadURL": {"@id": "https://github.com/akhur135/MAL/blob/final-project/data/processed/osm_mcdonalds_with_county.csv"},
+      "dcat:mediaType": "text/csv",
+      "dct:license": {"@id": "https://opendatacommons.org/licenses/odbl/1-0/"}
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:title": "Data dictionary",
+      "dcat:downloadURL": {"@id": "https://github.com/akhur135/MAL/blob/final-project/docs/data_dictionary.md"},
+      "dcat:mediaType": "text/markdown"
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:title": "Raw data manifest (URLs, retrieval times, SHA-256 checksums)",
+      "dcat:downloadURL": {"@id": "https://github.com/akhur135/MAL/blob/final-project/data/raw/manifest.json"},
+      "dcat:mediaType": "application/json"
+    }
+  ]
+}
