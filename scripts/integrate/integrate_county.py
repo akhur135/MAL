@@ -1,4 +1,4 @@
-"""Integrate restaurants, ACS, USDA and county geography into one county table.
+"""Integrate restaurants, ACS, USDA, CBP and county geography into one county table.
 
 Owner: all (integration step)
 
@@ -6,6 +6,7 @@ Inputs
   data/processed/osm_mcdonalds_with_county.csv
   data/processed/census_county_clean.csv
   data/processed/usda_county_clean.csv
+  data/processed/cbp_county_clean.csv
   data/raw/tiger/il_counties_2024.geojson   (the authoritative list of 102 counties + land area)
 Outputs
   data/integrated/il_county_integrated.csv
@@ -46,6 +47,7 @@ def main() -> None:
     rest = pd.read_csv(PROCESSED / "osm_mcdonalds_with_county.csv", dtype={"county_fips": str})
     acs = pd.read_csv(PROCESSED / "census_county_clean.csv", dtype={"county_fips": str})
     usda = pd.read_csv(PROCESSED / "usda_county_clean.csv", dtype={"county_fips": str})
+    cbp = pd.read_csv(PROCESSED / "cbp_county_clean.csv", dtype={"county_fips": str})
 
     counts = rest.groupby("county_fips").size().rename("mcd_count").reset_index()
     log = [f"# Integration log\n", f"- County spine (TIGER): {len(spine)} counties"]
@@ -59,12 +61,15 @@ def main() -> None:
     df = df.merge(acs, on="county_fips", how="left", validate="one_to_one", indicator="_m_acs",
                   suffixes=("", "_acs"))
     df = df.merge(usda, on="county_fips", how="left", validate="one_to_one", indicator="_m_usda")
-    for src, col in [("ACS", "_m_acs"), ("USDA", "_m_usda")]:
+    df = df.merge(cbp, on="county_fips", how="left", validate="one_to_one", indicator="_m_cbp")
+    for src, col in [("ACS", "_m_acs"), ("USDA", "_m_usda"), ("CBP", "_m_cbp")]:
         log.append(f"- {src}: matched {int((df[col] == 'both').sum())} / {len(df)}; "
                    f"spine-only {int((df[col] == 'left_only').sum())}")
     extra_acs = set(acs["county_fips"]) - set(spine["county_fips"])
     extra_usda = set(usda["county_fips"]) - set(spine["county_fips"])
-    log.append(f"- Keys in ACS not in spine: {sorted(extra_acs) or 'none'}; in USDA not in spine: {sorted(extra_usda) or 'none'}")
+    extra_cbp = set(cbp["county_fips"]) - set(spine["county_fips"])
+    log.append(f"- Keys in ACS not in spine: {sorted(extra_acs) or 'none'}; in USDA not in spine: {sorted(extra_usda) or 'none'}; "
+               f"in CBP not in spine: {sorted(extra_cbp) or 'none'}")
 
     # Derived measures
     pop = df["acs_population"].astype(float)
@@ -73,12 +78,16 @@ def main() -> None:
     df["pop_density_per_sqmi"] = (pop / df["land_area_sqmi"]).round(2)
     df["urban_rural"] = np.where(df["pct_pop_urban_tracts"] >= 50, "urban", "rural")
     df["income_quartile"] = pd.qcut(df["median_hh_income"].astype(float), 4, labels=["Q1 (lowest)", "Q2", "Q3", "Q4 (highest)"]).astype(str)
+    lsr = df["cbp_limited_service_est"].astype(float)
+    df["mcd_share_of_limited_service_pct"] = (df["mcd_count"] / lsr.where(lsr > 0) * 100).round(2)
+    df["limited_service_per_100k"] = (lsr / pop * 100_000).round(2)
     df["pop_change_2010_to_acs_pct"] = ((pop / df["usda_pop2010"] - 1) * 100).round(2)
 
     df = df.drop(columns=[c for c in df.columns if c.startswith("_m_")])
     front = ["county_fips", "county_name", "mcd_count", "acs_population", "mcd_per_100k", "median_hh_income",
              "income_quartile", "pct_low_access_1_10", "pct_pop_in_lila_tracts", "urban_rural",
-             "pct_pop_urban_tracts", "pop_density_per_sqmi", "land_area_sqmi", "mcd_per_1000_sqmi"]
+             "pct_pop_urban_tracts", "pop_density_per_sqmi", "land_area_sqmi", "mcd_per_1000_sqmi",
+             "cbp_limited_service_est", "mcd_share_of_limited_service_pct", "limited_service_per_100k"]
     df = df[front + [c for c in df.columns if c not in front]]
     df.to_csv(OUT, index=False)
 
