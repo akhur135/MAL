@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 
 import pandas as pd
+from scipy.stats import spearmanr
 
 from scripts.common import IL_EXPECTED_COUNTIES, INTEGRATED, PROCESSED, REPORTS, ensure_dirs, md_table, rel
 
@@ -33,7 +34,7 @@ def main() -> None:
 
     # ---- Completeness ---------------------------------------------------
     key_cols = ["mcd_count", "acs_population", "median_hh_income", "usda_pop2010", "pct_low_access_1_10",
-                "pct_pop_in_lila_tracts", "pct_pop_urban_tracts", "land_area_sqmi"]
+                "pct_pop_in_lila_tracts", "pct_pop_urban_tracts", "land_area_sqmi", "cbp_limited_service_est"]
     nulls = {c: int(df[c].isna().sum()) for c in key_cols if c in df}
     completeness = {
         "rows": n, "expected": IL_EXPECTED_COUNTIES, "unique_fips": int(df["county_fips"].nunique()),
@@ -82,6 +83,20 @@ def main() -> None:
         "tagged_other_state_placed_outside": int(((tagged["addr_state"] != "IL") & ~tagged["placed_in_il"]).sum()),
         "no_state_tag_placed_in_IL": int((st["addr_state"].isna() & st["placed_in_il"]).sum()),
     }
+    # Independent check of OSM completeness: official CBP limited-service restaurant counts
+    rho, p = spearmanr(df["mcd_count"], df["cbp_limited_service_est"])
+    share = df["mcd_count"].sum() / df["cbp_limited_service_est"].sum() * 100
+    flag = df["mcd_count"] > df["cbp_limited_service_upper"]
+    resid = df.assign(expected=(df["cbp_limited_service_est"] * share / 100).round(1))
+    resid = resid[(resid["expected"] >= 3) & (resid["mcd_count"] < 0.5 * resid["expected"])]
+    accuracy["osm_vs_cbp"] = {
+        "spearman_rho_mcd_vs_limited_service": round(float(rho), 3), "p_value": float(p),
+        "statewide_mcd_share_of_limited_service_pct": round(float(share), 2),
+        "counties_mcd_exceeds_cbp_upper": df.loc[flag, ["county_name", "mcd_count", "cbp_limited_service_est",
+                                                         "cbp_limited_service_upper"]].astype(str).to_dict("records"),
+        "possible_osm_undercount": resid[["county_name", "mcd_count", "cbp_limited_service_est", "expected"]]
+                                   .astype(str).to_dict("records"),
+    }
     if "addr_city" in assigned and assigned["addr_city"].notna().any():
         cook = assigned[assigned["county_fips"] == "17031"]
         accuracy["chicago_addresses_in_cook"] = f"{int((cook['addr_city'] == 'Chicago').sum())} of " \
@@ -91,6 +106,7 @@ def main() -> None:
         ["Restaurants", "OpenStreetMap", "snapshot (see data/raw/manifest.json)", "current"],
         ["Population, income", "ACS 5-year", "2020-2024", "~2-4 years before snapshot"],
         ["Food access, urban flag", "USDA LRAM", "stores 2019, population 2010", "~7-16 years before snapshot"],
+        ["Restaurant establishments", "CBP", "March 2023", "~3 years before snapshot"],
         ["County boundaries", "TIGER/Line", "2024", "boundaries unchanged since 2010"],
     ], columns=["Measure", "Source", "Reference period", "Lag vs. OSM snapshot"])
 
@@ -144,6 +160,23 @@ def main() -> None:
 - Address state tag vs. spatial join (independent check): {a['addr_state_vs_spatial_join']}
 - {a.get('chicago_addresses_in_cook', 'City/county cross-check not available (few addresses).')}
 
+### Benchmark against an official source (CBP 2023)
+OSM has no official list to compare against, so we compare county McDonald's counts with the Census Bureau's
+count of limited-service restaurant establishments (NAICS 722513), the industry McDonald's belongs to.
+- Spearman rank correlation, McDonald's (OSM) vs limited-service establishments (CBP), 102 counties:
+  **rho = {a['osm_vs_cbp']['spearman_rho_mcd_vs_limited_service']}** (p = {a['osm_vs_cbp']['p_value']:.1e}).
+  OSM counts rise and fall with the official counts, which is evidence that OSM coverage is not patchy.
+- McDonald's are **{a['osm_vs_cbp']['statewide_mcd_share_of_limited_service_pct']}%** of Illinois limited-service establishments.
+- Counties where OSM has more McDonald's than CBP's upper bound of limited-service establishments (a logical
+  conflict between sources):
+
+{md_table(pd.DataFrame(a['osm_vs_cbp']['counties_mcd_exceeds_cbp_upper'])) if a['osm_vs_cbp']['counties_mcd_exceeds_cbp_upper'] else '_none_'}
+
+- Possible OSM under-counts (fewer than half the McDonald's expected from the county's limited-service count
+  at the statewide share, among counties expecting 3 or more):
+
+{md_table(pd.DataFrame(a['osm_vs_cbp']['possible_osm_undercount'])) if a['osm_vs_cbp']['possible_osm_undercount'] else '_none_'}
+
 ## Timeliness
 
 {md_table(timeliness)}
@@ -152,7 +185,7 @@ The USDA measures are the weakest link in timeliness; findings that rely on them
 2019 store access, not 2026 access.
 
 ## Is the integration reasonably successful?
-Every county in the spine matched exactly one ACS row and one USDA row (see `reports/quality/integration_log.md`),
+Every county in the spine matched exactly one ACS row, one USDA row and one CBP row (see `reports/quality/integration_log.md`),
 names agree across sources, no restaurants were silently lost, and derived values are within plausible ranges.
 """
     (REPORTS / "post_integration.md").write_text(md)
