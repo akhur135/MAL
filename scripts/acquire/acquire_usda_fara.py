@@ -87,6 +87,8 @@ def main() -> None:
         download()
     if args.refresh or not IL_OUT.exists():
         extract_illinois()
+    else:
+        already_have(IL_OUT, refresh=False)  # verify the Illinois extract's checksum too
 
 
 if __name__ == "__main__":
