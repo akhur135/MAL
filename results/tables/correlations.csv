@@ -1,10 +1,14 @@
-variable,n,spearman_rho,p_value
-median_hh_income,102,-0.054,0.5915
-acs_population,102,0.124,0.2145
-pct_low_access_1_10,102,-0.051,0.6131
-pct_low_access_1_10_upper,102,-0.042,0.6763
-pct_pop_in_lila_tracts,102,0.145,0.146
-pop_density_per_sqmi,102,0.169,0.0902
-median_hh_income (counties >= 20k pop),57,-0.137,0.3099
-pct_low_access_1_10 (counties >= 20k pop),57,-0.007,0.9588
-pct_pop_in_lila_tracts (counties >= 20k pop),57,0.287,0.0306
+outcome,variable,counties,spearman_rho,ci95_low,ci95_high,p_value
+mcd_per_100k,median_hh_income,all (n=102),-0.054,-0.236,0.146,0.5915
+mcd_per_100k,acs_population,all (n=102),0.124,-0.111,0.342,0.2145
+mcd_count,acs_population,all (n=102),0.93,0.881,0.961,0.0
+mcd_per_100k,pct_low_access_1_10,all (n=102),-0.051,-0.246,0.167,0.6131
+mcd_per_100k,pct_low_access_1_10_upper,all (n=102),-0.042,-0.244,0.171,0.6763
+mcd_per_100k,pct_pop_in_lila_tracts,all (n=102),0.145,-0.067,0.344,0.146
+mcd_per_100k,pop_density_per_sqmi,all (n=102),0.169,-0.048,0.373,0.0902
+mcd_share_of_limited_service_pct,median_hh_income,all (n=94),-0.131,-0.31,0.054,0.2069
+mcd_share_of_limited_service_pct,pop_density_per_sqmi,all (n=94),-0.172,-0.406,0.075,0.0971
+mcd_count,cbp_limited_service_est,all (n=102),0.926,0.879,0.957,0.0
+mcd_per_100k,median_hh_income,>=20k (n=57),-0.137,-0.383,0.105,0.3099
+mcd_per_100k,pct_low_access_1_10,>=20k (n=57),-0.007,-0.285,0.267,0.9588
+mcd_per_100k,pct_pop_in_lila_tracts,>=20k (n=57),0.287,0.009,0.526,0.0306

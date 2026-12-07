@@ -1,0 +1,9 @@
+model,term,coef,rate_ratio,rr_ci95_low,rr_ci95_high,p_value,pearson_chi2_per_df,meaning
+all 102 counties,Intercept,-9.2888,0.0001,0.0001,0.0001,0.0,0.337,baseline restaurants per resident (offset = log population)
+all 102 counties,log_income,-0.3341,0.716,0.581,0.8823,0.0017,0.337,per 1-unit increase in log income (income x 2.72)
+all 102 counties,la10,0.0994,1.1045,1.0555,1.1559,0.0,0.337,per +10 percentage points of residents with low supermarket access
+all 102 counties,urban,-0.0961,0.9084,0.7762,1.0631,0.2311,0.337,urban vs rural county
+excluding Cook (101),Intercept,-9.2133,0.0001,0.0001,0.0001,0.0,0.276,baseline restaurants per resident (offset = log population)
+excluding Cook (101),log_income,-0.2638,0.7681,0.6747,0.8744,0.0001,0.276,per 1-unit increase in log income (income x 2.72)
+excluding Cook (101),la10,-0.0027,0.9973,0.9603,1.0357,0.8886,0.276,per +10 percentage points of residents with low supermarket access
+excluding Cook (101),urban,0.0386,1.0394,0.9005,1.1997,0.5975,0.276,urban vs rural county

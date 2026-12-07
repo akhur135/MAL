@@ -1,0 +1,281 @@
+{
+  "restaurants_in_il": 652,
+  "counties_with_any": 85,
+  "counties_with_zero": [
+    "Alexander",
+    "Calhoun",
+    "Cumberland",
+    "Gallatin",
+    "Greene",
+    "Hancock",
+    "Hardin",
+    "Henderson",
+    "Jasper",
+    "Marshall",
+    "Menard",
+    "Pope",
+    "Pulaski",
+    "Putnam",
+    "Schuyler",
+    "Scott",
+    "Stark"
+  ],
+  "statewide_per_100k": 5.14,
+  "median_county_per_100k": 6.05,
+  "top5_by_count": [
+    {
+      "county_name": "Cook",
+      "mcd_count": 214,
+      "mcd_per_100k": 4.13
+    },
+    {
+      "county_name": "DuPage",
+      "mcd_count": 49,
+      "mcd_per_100k": 5.269
+    },
+    {
+      "county_name": "Lake",
+      "mcd_count": 40,
+      "mcd_per_100k": 5.6
+    },
+    {
+      "county_name": "Will",
+      "mcd_count": 37,
+      "mcd_per_100k": 5.275
+    },
+    {
+      "county_name": "Kane",
+      "mcd_count": 26,
+      "mcd_per_100k": 5.027
+    }
+  ],
+  "mcd_share_of_limited_service_pct": 6.14,
+  "rho_income": {
+    "outcome": "mcd_per_100k",
+    "variable": "median_hh_income",
+    "counties": "all (n=102)",
+    "spearman_rho": -0.054,
+    "ci95_low": -0.236,
+    "ci95_high": 0.146,
+    "p_value": 0.5915
+  },
+  "rho_count_population": {
+    "outcome": "mcd_count",
+    "variable": "acs_population",
+    "counties": "all (n=102)",
+    "spearman_rho": 0.93,
+    "ci95_low": 0.881,
+    "ci95_high": 0.961,
+    "p_value": 0.0
+  },
+  "rho_rate_population": {
+    "outcome": "mcd_per_100k",
+    "variable": "acs_population",
+    "counties": "all (n=102)",
+    "spearman_rho": 0.124,
+    "ci95_low": -0.111,
+    "ci95_high": 0.342,
+    "p_value": 0.2145
+  },
+  "rho_low_access": {
+    "outcome": "mcd_per_100k",
+    "variable": "pct_low_access_1_10",
+    "counties": "all (n=102)",
+    "spearman_rho": -0.051,
+    "ci95_low": -0.246,
+    "ci95_high": 0.167,
+    "p_value": 0.6131
+  },
+  "rho_lila_big": {
+    "outcome": "mcd_per_100k",
+    "variable": "pct_pop_in_lila_tracts",
+    "counties": ">=20k (n=57)",
+    "spearman_rho": 0.287,
+    "ci95_low": 0.009,
+    "ci95_high": 0.526,
+    "p_value": 0.0306
+  },
+  "rho_share_income": {
+    "outcome": "mcd_share_of_limited_service_pct",
+    "variable": "median_hh_income",
+    "counties": "all (n=94)",
+    "spearman_rho": -0.131,
+    "ci95_low": -0.31,
+    "ci95_high": 0.054,
+    "p_value": 0.2069
+  },
+  "rho_share_density": {
+    "outcome": "mcd_share_of_limited_service_pct",
+    "variable": "pop_density_per_sqmi",
+    "counties": "all (n=94)",
+    "spearman_rho": -0.172,
+    "ci95_low": -0.406,
+    "ci95_high": 0.075,
+    "p_value": 0.0971
+  },
+  "rho_osm_cbp": {
+    "outcome": "mcd_count",
+    "variable": "cbp_limited_service_est",
+    "counties": "all (n=102)",
+    "spearman_rho": 0.926,
+    "ci95_low": 0.879,
+    "ci95_high": 0.957,
+    "p_value": 0.0
+  },
+  "poisson": [
+    {
+      "model": "all 102 counties",
+      "term": "Intercept",
+      "coef": -9.2888,
+      "rate_ratio": 0.0001,
+      "rr_ci95_low": 0.0001,
+      "rr_ci95_high": 0.0001,
+      "p_value": 0.0,
+      "pearson_chi2_per_df": 0.337
+    },
+    {
+      "model": "all 102 counties",
+      "term": "log_income",
+      "coef": -0.3341,
+      "rate_ratio": 0.716,
+      "rr_ci95_low": 0.581,
+      "rr_ci95_high": 0.8823,
+      "p_value": 0.0017,
+      "pearson_chi2_per_df": 0.337
+    },
+    {
+      "model": "all 102 counties",
+      "term": "la10",
+      "coef": 0.0994,
+      "rate_ratio": 1.1045,
+      "rr_ci95_low": 1.0555,
+      "rr_ci95_high": 1.1559,
+      "p_value": 0.0,
+      "pearson_chi2_per_df": 0.337
+    },
+    {
+      "model": "all 102 counties",
+      "term": "urban",
+      "coef": -0.0961,
+      "rate_ratio": 0.9084,
+      "rr_ci95_low": 0.7762,
+      "rr_ci95_high": 1.0631,
+      "p_value": 0.2311,
+      "pearson_chi2_per_df": 0.337
+    },
+    {
+      "model": "excluding Cook (101)",
+      "term": "Intercept",
+      "coef": -9.2133,
+      "rate_ratio": 0.0001,
+      "rr_ci95_low": 0.0001,
+      "rr_ci95_high": 0.0001,
+      "p_value": 0.0,
+      "pearson_chi2_per_df": 0.276
+    },
+    {
+      "model": "excluding Cook (101)",
+      "term": "log_income",
+      "coef": -0.2638,
+      "rate_ratio": 0.7681,
+      "rr_ci95_low": 0.6747,
+      "rr_ci95_high": 0.8744,
+      "p_value": 0.0001,
+      "pearson_chi2_per_df": 0.276
+    },
+    {
+      "model": "excluding Cook (101)",
+      "term": "la10",
+      "coef": -0.0027,
+      "rate_ratio": 0.9973,
+      "rr_ci95_low": 0.9603,
+      "rr_ci95_high": 1.0357,
+      "p_value": 0.8886,
+      "pearson_chi2_per_df": 0.276
+    },
+    {
+      "model": "excluding Cook (101)",
+      "term": "urban",
+      "coef": 0.0386,
+      "rate_ratio": 1.0394,
+      "rr_ci95_low": 0.9005,
+      "rr_ci95_high": 1.1997,
+      "p_value": 0.5975,
+      "pearson_chi2_per_df": 0.276
+    }
+  ],
+  "groups": [
+    {
+      "grouping": "urban_rural",
+      "group": "rural",
+      "counties": 59,
+      "restaurants": 69,
+      "population": 1173130,
+      "limited_service": 705,
+      "counties_with_zero": 17,
+      "median_mcd_per_100k": 5.99,
+      "pooled_mcd_per_100k": 5.88,
+      "mcd_share_of_limited_service_pct": 9.79
+    },
+    {
+      "grouping": "urban_rural",
+      "group": "urban",
+      "counties": 43,
+      "restaurants": 583,
+      "population": 11521668,
+      "limited_service": 9910,
+      "counties_with_zero": 0,
+      "median_mcd_per_100k": 6.055,
+      "pooled_mcd_per_100k": 5.06,
+      "mcd_share_of_limited_service_pct": 5.88
+    },
+    {
+      "grouping": "income_quartile",
+      "group": "Q1 (lowest)",
+      "counties": 26,
+      "restaurants": 38,
+      "population": 581202,
+      "limited_service": 412,
+      "counties_with_zero": 5,
+      "median_mcd_per_100k": 6.189,
+      "pooled_mcd_per_100k": 6.54,
+      "mcd_share_of_limited_service_pct": 9.22
+    },
+    {
+      "grouping": "income_quartile",
+      "group": "Q2",
+      "counties": 25,
+      "restaurants": 77,
+      "population": 1275012,
+      "limited_service": 991,
+      "counties_with_zero": 5,
+      "median_mcd_per_100k": 6.123,
+      "pooled_mcd_per_100k": 6.04,
+      "mcd_share_of_limited_service_pct": 7.77
+    },
+    {
+      "grouping": "income_quartile",
+      "group": "Q3",
+      "counties": 25,
+      "restaurants": 69,
+      "population": 1176912,
+      "limited_service": 867,
+      "counties_with_zero": 3,
+      "median_mcd_per_100k": 5.627,
+      "pooled_mcd_per_100k": 5.86,
+      "mcd_share_of_limited_service_pct": 7.96
+    },
+    {
+      "grouping": "income_quartile",
+      "group": "Q4 (highest)",
+      "counties": 26,
+      "restaurants": 468,
+      "population": 9661672,
+      "limited_service": 8345,
+      "counties_with_zero": 4,
+      "median_mcd_per_100k": 5.618,
+      "pooled_mcd_per_100k": 4.84,
+      "mcd_share_of_limited_service_pct": 5.61
+    }
+  ]
+}
